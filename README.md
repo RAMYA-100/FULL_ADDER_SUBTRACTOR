@@ -38,18 +38,34 @@ Borrow out = A'Bin + A'B + BBin
 
 **Truthtable**
 
-**Procedure**
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/2f5c92b9-4714-4bd2-a97e-426416d528c4" />
 
-Write the detailed procedure here
 
 **Program:**
 
-/* Program to design a half subtractor and full subtractor circuit and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
+/* Program to design a half subtractor and full subtractor circuit and verify its truth table in quartus using Verilog programming. Developed by:Ramya L RegisterNumber:212225040330
+```
+module FullAddSub (
+    input  a, b, cin,
+    output sum, carry_out,
+    output difference, borrow_out
+);
+
+assign sum        = a ^ b ^ cin;
+assign carry_out  = (a & b) | (a & cin) | (b & cin);
+
+assign difference = a ^ b ^ cin;
+assign borrow_out = (~a & b) | (~(a ^ b) & cin);
+
+endmodule
+```
 */
 
 **RTL Schematic**
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0c3686cc-7162-4220-a3fc-26b704e59f73" />
 
 **Output Timing Waveform**
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/76e3230f-051d-467d-a35d-0db007f350db" />
 
 **Result:**
 
